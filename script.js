@@ -1,514 +1,793 @@
-/* SKILLNET — clean blue learning platform UI */
-:root {
-  --blue: #287fbd;
-  --blue-dark: #17649a;
-  --blue-soft: #eaf5fc;
-  --navy: #18344f;
-  --ink: #263b4e;
-  --muted: #718397;
-  --line: #e5edf4;
-  --surface: #ffffff;
-  --page: #f5f9fd;
-  --green: #2b9a76;
-  --shadow: 0 18px 48px rgba(28, 68, 101, .08);
-  --radius: 20px;
-  --font: "DM Sans", sans-serif;
-  --heading: "Manrope", sans-serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { min-height: 100vh; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.65; }
-button, input, select, textarea { font: inherit; }
-button { cursor: pointer; }
-a { color: inherit; text-decoration: none; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(40,127,189,.25); outline-offset: 3px; }
-h1,h2,h3 { color: var(--navy); font-family: var(--heading); line-height: 1.16; letter-spacing: -.7px; }
-p { color: var(--muted); }
-.screen { display: none; min-height: 100vh; }
-.screen.is-active { display: block; animation: screen-in .35s ease both; }
-@keyframes screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.section-wrap { width: min(1160px, 90%); margin-inline: auto; }
-.brand { color: var(--navy); font-family: var(--heading); font-size: 1.65rem; font-weight: 800; letter-spacing: -1.2px; }
-.brand span { color: var(--blue); }
-.brand-light { color: #fff; }
-.brand-light span { color: #9bd9ff; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 18px; border: 1px solid transparent; border-radius: 11px; font-weight: 700; transition: .2s ease; }
-.btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 18px rgba(40,127,189,.16); }
-.btn-primary:hover { background: var(--blue-dark); color: #fff; }
-.btn-ghost { background: transparent; color: var(--navy); }
-.btn-ghost:hover { background: var(--blue-soft); }
-.btn-outline { border-color: #d8e5ef; background: #fff; color: var(--navy); }
-.btn-outline:hover { border-color: var(--blue); color: var(--blue-dark); }
-.btn-large { min-height: 52px; padding: 13px 22px; }
-.btn-small { min-height: 36px; padding: 7px 12px; font-size: .84rem; }
-.btn-full { width: 100%; }
-.text-button { border: 0; background: none; color: var(--blue-dark); font-weight: 700; }
-.text-button:hover { text-decoration: underline; }
-.eyebrow { margin-bottom: 14px; color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: 2px; }
-.eyebrow-light { color: #a8dcfa; }
 
-/* Public header and landing */
-.site-header { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 78px; padding: 12px max(5%, calc((100% - 1160px)/2)); border-bottom: 1px solid rgba(229,237,244,.85); background: rgba(255,255,255,.92); backdrop-filter: blur(16px); }
-.main-nav, .header-actions { display: flex; align-items: center; gap: 28px; }
-.main-nav a { color: #5d7184; font-size: .9rem; font-weight: 600; transition: color .2s; }
-.main-nav a:hover { color: var(--blue); }
-.header-actions { gap: 10px; }
-.hero { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 50px; min-height: 625px; padding-block: 70px; }
-.hero h1 { margin-bottom: 22px; font-size: clamp(3rem, 5.2vw, 4.65rem); font-weight: 800; letter-spacing: -3.5px; }
-.hero h1 span, .section-heading h2 span, .explore-panel h2 span { color: var(--blue); }
-.hero-lead { max-width: 500px; margin-bottom: 28px; font-size: 1.08rem; line-height: 1.8; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-proof { display: flex; align-items: center; gap: 14px; margin-top: 35px; }
-.hero-proof p { font-size: .8rem; line-height: 1.5; }
-.hero-proof strong { color: var(--navy); }
-.avatar-stack { display: flex; padding-left: 5px; }
-.avatar-stack span { display: grid; width: 32px; height: 32px; margin-left: -5px; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #d7ecf8; color: var(--blue-dark); font-size: .7rem; font-weight: 800; }
-.avatar-stack span:nth-child(2) { background: #f7e7ca; color: #946c2e; }
-.avatar-stack span:nth-child(3) { background: #e7def8; color: #7055a0; }
-.avatar-stack span:nth-child(4) { background: var(--navy); color: #fff; }
-.hero-art { position: relative; display: grid; min-height: 470px; place-items: center; }
-.art-card-main { position: relative; z-index: 2; width: min(420px, 90%); padding: 20px; border: 1px solid #e6eef5; border-radius: 26px; background: rgba(255,255,255,.94); box-shadow: 0 28px 70px rgba(31,91,132,.14); transform: rotate(-2deg); }
-.art-card-top, .art-caption { display: flex; align-items: center; justify-content: space-between; }
-.mini-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--blue-soft); color: var(--blue); }
-.online-pill { padding: 6px 10px; border-radius: 20px; background: #eff9f4; color: #39866a; font-size: .68rem; font-weight: 700; }
-.online-pill i { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #39ad7e; }
-.art-illustration { position: relative; height: 275px; margin-block: 15px; overflow: hidden; border-radius: 20px; background: linear-gradient(140deg,#edf7fd,#d9edf9); }
-.illustration-circle { position: absolute; border-radius: 50%; }
-.circle-blue { width: 210px; height: 210px; top: 30px; left: 65px; background: #b6def3; }
-.circle-yellow { width: 90px; height: 90px; right: 35px; top: 25px; background: #f7df9f; opacity: .85; }
-.person { position: absolute; bottom: 0; width: 100px; height: 190px; }
-.person-one { left: 90px; }
-.person-two { right: 75px; transform: scale(.88); transform-origin: bottom; }
-.person-head { position: absolute; z-index: 2; top: 8px; left: 27px; width: 48px; height: 54px; border-radius: 48% 48% 45% 45%; background: #b97756; }
-.person-body { position: absolute; bottom: -28px; left: 4px; width: 94px; height: 145px; border-radius: 42px 42px 0 0; background: #287fbd; }
-.person-two .person-head { background: #e2ad83; }
-.person-two .person-body { background: #f0b84f; }
-.floating-note { position: absolute; z-index: 3; padding: 8px 12px; border: 1px solid rgba(255,255,255,.8); border-radius: 10px; background: #fff; color: var(--navy); box-shadow: 0 7px 20px rgba(36,79,110,.1); font-size: .72rem; font-weight: 800; }
-.note-one { top: 45px; left: 18px; }
-.note-two { right: 18px; top: 112px; }
-.note-three { bottom: 18px; right: 26px; }
-.art-caption { padding: 3px 4px 2px; }
-.art-caption strong, .art-caption small { display: block; }
-.art-caption strong { color: var(--navy); font-size: .9rem; }
-.art-caption small { color: var(--muted); font-size: .72rem; }
-.caption-arrow { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--blue-soft); color: var(--blue); }
-.art-orbit { position: absolute; border: 1px solid #dcecf6; border-radius: 50%; }
-.orbit-one { width: 450px; height: 450px; }
-.orbit-two { width: 520px; height: 520px; border-style: dashed; opacity: .7; }
-.float-chip { position: absolute; z-index: 4; padding: 11px 15px; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: var(--shadow); color: var(--navy); font-size: .76rem; font-weight: 800; }
-.float-chip span { margin-right: 6px; color: var(--blue); }
-.chip-top { top: 55px; right: 0; transform: rotate(4deg); }
-.chip-bottom { bottom: 45px; left: 0; transform: rotate(-4deg); }
-.trust-strip { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-block: 23px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #8a9aab; font-size: .66rem; font-weight: 800; letter-spacing: 1.4px; }
-.trust-strip b { width: 5px; height: 5px; border-radius: 50%; background: #9fcce5; }
-.section { padding-block: 100px; }
-.section-heading { max-width: 650px; margin-bottom: 42px; }
-.section-heading h2, .explore-panel h2 { margin-bottom: 16px; font-size: clamp(2.1rem, 4vw, 3.15rem); letter-spacing: -1.8px; }
-.section-heading > p { max-width: 530px; line-height: 1.8; }
-.centered { margin-inline: auto; text-align: center; }
-.centered > p { margin-inline: auto; }
-.feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-.feature-card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 8px 28px rgba(31,73,106,.035); transition: transform .2s, box-shadow .2s; }
-.feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-.feature-icon { display: grid; width: 48px; height: 48px; margin-bottom: 22px; place-items: center; border-radius: 15px; font-size: 1.3rem; font-weight: 800; }
-.icon-blue { background: #e6f4fc; color: #287fbd; }
-.icon-violet { background: #f0eafd; color: #8062bd; }
-.icon-gold { background: #fff4dc; color: #b98427; }
-.feature-card h3, .step-card h3 { margin-bottom: 10px; font-size: 1.08rem; }
-.feature-card p, .step-card p { font-size: .9rem; line-height: 1.75; }
-.section-tint { background: #edf5fb; }
-.steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
-.step-card { padding: 24px; border: 1px solid #e0ebf3; border-radius: 17px; background: rgba(255,255,255,.82); }
-.step-card > span { display: inline-block; margin-bottom: 28px; color: var(--blue); font-family: var(--heading); font-size: 1.65rem; font-weight: 800; }
-.explore-panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: center; padding: 48px; border: 1px solid var(--line); border-radius: 28px; background: #fff; box-shadow: var(--shadow); }
-.explore-panel > div:first-child > p { max-width: 350px; line-height: 1.8; }
-.category-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
-.category-tile { display: grid; grid-template-columns: 42px 1fr; align-items: center; column-gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; }
-.category-tile > span { grid-row: span 2; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--blue-soft); color: var(--blue); font-size: 1.15rem; }
-.category-tile strong { color: var(--navy); font-size: .86rem; }
-.category-tile small { color: var(--muted); font-size: .68rem; }
-.cta-section { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: 75px; padding: 48px 55px; border-radius: 25px; background: linear-gradient(115deg,#1c6597,#287fbd); }
-.cta-section h2 { margin-bottom: 12px; color: #fff; font-size: clamp(2rem,3.5vw,2.8rem); }
-.cta-section p { color: #d9effc; }
-.btn-white { background: #fff; color: var(--blue-dark); }
-.btn-white:hover { background: #eef8ff; color: var(--blue-dark); }
-.site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 25px 35px; border-top: 1px solid var(--line); }
-.site-footer p, .site-footer small { font-size: .78rem; }
 
-/* Auth screens */
-.auth-screen { grid-template-columns: minmax(300px,.85fr) 1.15fr; background: #fff; }
-.auth-screen.is-active { display: grid; }
-.auth-side { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; padding: 42px clamp(30px,6vw,85px); overflow: hidden; background: linear-gradient(145deg,#174d75,#287fbd); }
-.auth-side::after { position: absolute; right: -130px; bottom: 8%; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; box-shadow: 0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025); content: ""; }
-.auth-side-copy { position: relative; z-index: 1; max-width: 480px; margin-block: 70px; }
-.auth-side-copy h1 { margin-bottom: 20px; color: #fff; font-size: clamp(2.5rem,4vw,4rem); letter-spacing: -2px; }
-.auth-side-copy h1 span { color: #a8dcfa; }
-.auth-side-copy p { max-width: 350px; color: #d5eaf7; line-height: 1.8; }
-.auth-side-foot { position: relative; z-index: 1; color: #c7e4f5; font-size: .78rem; }
-.auth-main { display: flex; flex-direction: column; padding: 38px clamp(28px,6vw,85px); }
-.back-link { align-self: flex-start; border: 0; background: transparent; color: var(--muted); font-weight: 700; }
-.back-link:hover { color: var(--blue); }
-.auth-form-wrap { width: min(440px,100%); margin: auto; padding-block: 45px; }
-.auth-heading { margin-bottom: 28px; }
-.auth-heading h2 { margin-bottom: 10px; font-size: 2rem; letter-spacing: -1px; }
-.auth-heading p { font-size: .9rem; }
-.form-stack { display: grid; gap: 9px; }
-.form-stack label, .form-field label { margin-top: 7px; color: var(--navy); font-size: .83rem; font-weight: 700; }
-.form-stack input, .form-field input, .form-field select, .form-field textarea, .search-controls input, .search-controls select { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #dfe8ef; border-radius: 10px; background: #fff; color: var(--ink); }
-.form-stack input::placeholder, .form-field input::placeholder, .form-field textarea::placeholder { color: #a4b1bd; }
-.form-stack button[type="submit"] { margin-top: 15px; }
-.label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.label-row label { margin: 7px 0 0; }
-.label-row .text-button { font-size: .78rem; }
-.auth-switch { margin-top: 24px; text-align: center; font-size: .85rem; }
-.check-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 7px; color: var(--muted) !important; font-weight: 500 !important; line-height: 1.45; }
-.check-row input { width: 16px; min-height: 16px; margin-top: 3px; accent-color: var(--blue); }
-.setup-screen { padding: 28px 5% 70px; background: #f5f9fd; }
-.setup-top { display: flex; align-items: center; justify-content: space-between; width: min(900px,100%); margin: 0 auto 35px; }
-.step-indicator { color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: 1px; }
-.step-indicator b { margin-left: 8px; color: var(--blue); }
-.setup-card { width: min(900px,100%); margin: auto; padding: clamp(25px,5vw,52px); border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
-.setup-card .auth-heading { max-width: 600px; }
-.setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
-.form-field { display: grid; gap: 7px; }
-.form-field label { margin: 0; }
-.form-field textarea { resize: vertical; }
-.field-wide { grid-column: 1/-1; }
-.setup-actions { display: flex; align-items: center; gap: 20px; margin-top: 10px; }
+(() => {
+  "use strict";
 
-/* Private application shell — hidden until JS confirms a signed-in user */
-.app-screen { grid-template-columns: 250px minmax(0,1fr); background: var(--page); }
-.app-screen.is-active { display: grid; }
-.app-sidebar { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding: 25px 17px 18px; border-right: 1px solid var(--line); background: #fff; }
-.sidebar-brand { padding: 0 12px 23px; }
-.sidebar-profile { display: flex; align-items: center; gap: 10px; margin: 0 5px 23px; padding: 13px 10px; border: 1px solid var(--line); border-radius: 13px; }
-.profile-avatar, .topbar-avatar { display: grid; flex: 0 0 auto; width: 37px; height: 37px; place-items: center; border-radius: 12px; background: #dff0fa; color: var(--blue-dark); font-weight: 800; }
-.sidebar-profile strong, .sidebar-profile small { display: block; }
-.sidebar-profile strong { color: var(--navy); font-size: .78rem; }
-.sidebar-profile small { color: var(--muted); font-size: .67rem; }
-.status-dot { width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: var(--green); }
-.sidebar-nav { display: grid; gap: 4px; overflow-y: auto; }
-.nav-label { margin: 15px 10px 5px; color: #9aa9b7; font-size: .64rem; font-weight: 800; letter-spacing: 1.3px; }
-.side-link { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: #63788b; text-align: left; font-size: .82rem; font-weight: 600; transition: .18s ease; }
-.side-link > span { display: grid; width: 21px; place-items: center; color: #8ca0b1; font-size: 1.05rem; }
-.side-link:hover, .side-link.is-current { background: var(--blue-soft); color: var(--blue-dark); }
-.side-link.is-current > span { color: var(--blue); }
-.sidebar-bottom { margin-top: auto; }
-.signout-link { color: #b45e68; }
-.signout-link > span { color: #b45e68; }
-.sidebar-help { margin: 13px 4px 0; padding: 14px; border-radius: 13px; background: #f1f7fb; }
-.sidebar-help strong, .sidebar-help small { display: block; }
-.sidebar-help strong { color: var(--navy); font-size: .78rem; }
-.sidebar-help small { color: var(--muted); font-size: .68rem; }
-.app-main { min-width: 0; padding: 0 clamp(20px,4vw,52px) 55px; }
-.app-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
-.topbar-kicker, .app-topbar strong { display: block; }
-.topbar-kicker { color: #92a2b1; font-size: .62rem; font-weight: 800; letter-spacing: 1.3px; }
-.app-topbar strong { color: var(--navy); font-family: var(--heading); font-size: 1.05rem; }
-.topbar-actions { display: flex; align-items: center; gap: 13px; }
-.icon-button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--muted); font-size: 1.1rem; }
-.topbar-avatar { width: 36px; height: 36px; border-radius: 50%; }
-.app-page { display: none; }
-.app-page.is-active { display: block; animation: screen-in .25s ease both; }
-.welcome-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
-.welcome-row h1, .page-intro h1 { margin-bottom: 10px; font-size: clamp(1.8rem,3vw,2.45rem); letter-spacing: -1.4px; }
-.welcome-row h1 span { color: var(--blue); }
-.welcome-row p, .page-intro p { font-size: .88rem; }
-.dashboard-banner { position: relative; display: flex; align-items: center; min-height: 225px; margin-bottom: 20px; padding: 30px 35px; overflow: hidden; border-radius: 20px; background: linear-gradient(105deg,#dceffa,#c5e5f5); }
-.banner-tag { color: #397da5; font-size: .65rem; font-weight: 800; letter-spacing: 1.6px; }
-.dashboard-banner h2 { margin: 10px 0; color: #194b6c; font-size: clamp(1.6rem,3vw,2.2rem); }
-.dashboard-banner p { margin-bottom: 17px; color: #52758b; font-size: .85rem; }
-.banner-decoration { position: absolute; right: 9%; top: 50%; display: grid; width: 170px; height: 170px; place-items: center; border: 1px solid rgba(40,127,189,.22); border-radius: 50%; transform: translateY(-50%); color: #287fbd; }
-.banner-decoration::before, .banner-decoration::after { position: absolute; border: 1px dashed rgba(40,127,189,.25); border-radius: 50%; content: ""; }
-.banner-decoration::before { inset: 18px; }
-.banner-decoration::after { inset: -18px; }
-.banner-decoration span { font-size: 4.5rem; }
-.banner-decoration i { position: absolute; top: 15px; right: 0; display: grid; width: 37px; height: 37px; place-items: center; border-radius: 50%; background: #fff; font-style: normal; }
-.banner-decoration b { position: absolute; bottom: 10px; left: 2px; display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #f4d98d; color: #805f20; }
-.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; margin-bottom: 20px; }
-.stat-card { position: relative; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
-.stat-icon { display: grid; width: 34px; height: 34px; margin-bottom: 14px; place-items: center; border-radius: 10px; font-weight: 800; }
-.stat-icon.blue { background: #e7f4fc; color: #287fbd; }
-.stat-icon.violet { background: #f0eafd; color: #8062bd; }
-.stat-icon.gold { background: #fff3d9; color: #b98427; }
-.stat-icon.green { background: #e6f6ef; color: #2b9a76; }
-.stat-card small, .stat-card strong, .stat-card em { display: block; }
-.stat-card small { color: var(--muted); font-size: .72rem; }
-.stat-card strong { margin: 3px 0; color: var(--navy); font-family: var(--heading); font-size: 1.75rem; }
-.stat-card em { color: #9aa8b5; font-size: .65rem; font-style: normal; }
-.dashboard-columns, .two-panel { display: grid; grid-template-columns: 1.2fr .8fr; gap: 17px; }
-.panel { padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: #fff; }
-.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
-.panel-heading h2 { margin-bottom: 5px; font-size: 1rem; letter-spacing: -.3px; }
-.panel-heading p { font-size: .75rem; }
-.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px; padding: 25px 15px; text-align: center; }
-.empty-state.compact { min-height: 180px; }
-.empty-icon { display: grid; width: 48px; height: 48px; margin-bottom: 13px; place-items: center; border-radius: 15px; background: var(--blue-soft); color: var(--blue); font-size: 1.4rem; }
-.empty-state strong { margin-bottom: 5px; color: var(--navy); font-size: .86rem; }
-.empty-state p { max-width: 300px; margin-bottom: 14px; font-size: .75rem; }
-.progress-empty { display: flex; align-items: center; gap: 17px; min-height: 165px; }
-.progress-ring { display: grid; flex: 0 0 auto; width: 88px; height: 88px; place-items: center; border: 7px solid #e4f2fa; border-right-color: var(--blue); border-radius: 50%; color: var(--navy); font-family: var(--heading); font-weight: 800; }
-.progress-empty strong { color: var(--navy); font-size: .83rem; }
-.progress-empty p { margin-top: 5px; font-size: .72rem; }
-.page-intro { margin-bottom: 25px; }
-.page-intro .eyebrow { margin-bottom: 10px; }
-.page-intro h1 { font-size: clamp(1.8rem,3vw,2.4rem); }
-.tab-row { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
-.tab-button { padding: 10px 13px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: .83rem; font-weight: 700; }
-.tab-button.is-selected { border-bottom-color: var(--blue); color: var(--blue-dark); }
-.search-controls { display: grid; grid-template-columns: 1fr 180px auto; gap: 10px; }
-.search-controls input, .search-controls select { min-height: 43px; font-size: .82rem; }
-.count-pill { padding: 4px 9px; border-radius: 20px; background: var(--blue-soft); color: var(--blue); font-size: .72rem; font-weight: 800; }
-.message-placeholder { min-height: 330px; }
-.profile-panel { display: flex; align-items: center; gap: 20px; }
-.profile-avatar-large { width: 76px; height: 76px; border-radius: 22px; font-size: 1.6rem; }
-.profile-panel h2 { margin-bottom: 5px; }
-.profile-panel p { margin-bottom: 12px; font-size: .8rem; }
-.settings-panel { padding-block: 5px; }
-.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 3px; border-bottom: 1px solid var(--line); }
-.settings-row:last-child { border-bottom: 0; }
-.settings-row strong { color: var(--navy); font-size: .86rem; }
-.settings-row p { font-size: .74rem; }
-.settings-row select { width: min(220px,45%); min-height: 38px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); }
+  const STORAGE_USERS = "skillnet_demo_users";
+  const STORAGE_SESSION = "skillnet_demo_session";
+  const STORAGE_PROFILE_PREFIX = "skillnet_demo_profile_";
 
-/* Responsive */
-@media (max-width: 1000px) {
-  .hero { gap: 25px; }
-  .steps-grid { grid-template-columns: repeat(2,1fr); }
-  .explore-panel { grid-template-columns: 1fr; gap: 28px; }
-  .app-screen { grid-template-columns: 220px minmax(0,1fr); }
-  .stats-grid { grid-template-columns: repeat(2,1fr); }
-}
-@media (max-width: 720px) {
-  .site-header { flex-wrap: wrap; gap: 10px; padding: 12px 5%; }
-  .main-nav { order: 3; width: 100%; justify-content: center; gap: 20px; padding: 5px 0 2px; }
-  .main-nav a { font-size: .78rem; }
-  .header-actions { margin-left: auto; }
-  .header-actions .btn { min-height: 38px; padding: 7px 11px; font-size: .78rem; }
-  .hero { grid-template-columns: 1fr; padding-block: 55px 40px; }
-  .hero h1 { font-size: clamp(2.8rem,12vw,4rem); }
-  .hero-art { min-height: 400px; }
-  .art-orbit.orbit-two { width: 420px; height: 420px; }
-  .art-orbit.orbit-one { width: 360px; height: 360px; }
-  .trust-strip { flex-wrap: wrap; justify-content: center; font-size: .58rem; }
-  .section { padding-block: 70px; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .steps-grid { grid-template-columns: 1fr 1fr; }
-  .explore-panel { padding: 27px; }
-  .category-grid { grid-template-columns: 1fr 1fr; }
-  .cta-section { align-items: flex-start; flex-direction: column; padding: 32px; }
-  .site-footer { flex-wrap: wrap; }
-  .auth-screen { grid-template-columns: 1fr; }
-  .auth-side { min-height: 230px; padding: 24px 7%; }
-  .auth-side-copy { margin: 35px 0 25px; }
-  .auth-side-copy h1 { font-size: 2.25rem; }
-  .auth-side-foot { display: none; }
-  .auth-main { min-height: 65vh; padding: 25px 7%; }
-  .auth-form-wrap { padding-block: 35px; }
-  .setup-grid { grid-template-columns: 1fr; }
-  .field-wide { grid-column: auto; }
-  .app-screen.is-active { display: block; }
-  .app-sidebar { position: relative; z-index: 5; height: auto; padding: 13px 5%; border-right: 0; border-bottom: 1px solid var(--line); }
-  .sidebar-brand { display: inline-block; padding: 0 0 10px; }
-  .sidebar-profile, .sidebar-bottom { display: none; }
-  .sidebar-nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 5px; }
-  .nav-label { display: none; }
-  .side-link { flex: 0 0 auto; width: auto; padding: 8px 10px; white-space: nowrap; font-size: .75rem; }
-  .side-link > span { width: auto; }
-  .app-main { padding: 0 5% 40px; }
-  .app-topbar { min-height: 65px; margin-bottom: 23px; }
-  .welcome-row { align-items: flex-start; flex-direction: column; }
-  .dashboard-banner { min-height: 215px; padding: 24px; }
-  .banner-decoration { right: -35px; opacity: .5; }
-  .dashboard-columns, .two-panel { grid-template-columns: 1fr; }
-  .search-controls { grid-template-columns: 1fr; }
-}
-@media (max-width: 440px) {
-  .main-nav { justify-content: space-between; gap: 8px; }
-  .main-nav a { font-size: .72rem; }
-  .hero-art { min-height: 340px; }
-  .art-card-main { width: 95%; padding: 13px; }
-  .art-illustration { height: 220px; }
-  .person-one { left: 55px; }
-  .person-two { right: 40px; }
-  .chip-top { top: 15px; }
-  .chip-bottom { bottom: 15px; }
-  .steps-grid, .category-grid { grid-template-columns: 1fr; }
-  .trust-strip b { display: none; }
-  .setup-actions { align-items: flex-start; flex-direction: column; }
-  .stats-grid { gap: 9px; }
-  .stat-card { padding: 13px; }
-  .stat-card strong { font-size: 1.5rem; }
-  .banner-decoration { display: none; }
-  .settings-row { align-items: flex-start; flex-direction: column; }
-  .settings-row select { width: 100%; }
-}
+  const screenNames = ["home", "login", "register", "setup", "forgot", "app"];
+  const pageTitles = {
+    dashboard: "Dashboard",
+    "find-partners": "Find partners",
+    "my-skills": "My skills",
+    requests: "Exchange requests",
+    sessions: "Learning sessions",
+    messages: "Messages",
+    progress: "Learning progress",
+    portfolio: "My portfolio",
+    profile: "My profile",
+    achievements: "Achievements",
+    notifications: "Notifications",
+    settings: "Settings"
+  };
 
-/* Profile photo avatar support */
-.profile-avatar, .topbar-avatar { overflow: hidden; background-position: center; background-size: cover; background-repeat: no-repeat; }
-.profile-avatar-large { overflow: hidden; background-position: center; background-size: cover; background-repeat: no-repeat; }
-.sn-photo-circle { flex: 0 0 auto; overflow: hidden; background-size: cover !important; background-position: center !important; }
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  function readUsers() {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORAGE_USERS) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveUsers(users) {
+    localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+  }
+
+  function getSession() {
+    try {
+      return JSON.parse(sessionStorage.getItem(STORAGE_SESSION) || "null");
+    } catch {
+      return null;
+    }
+  }
+
+  function setSession(userId) {
+    sessionStorage.setItem(STORAGE_SESSION, JSON.stringify({ userId }));
+  }
+
+  function clearSession() {
+    sessionStorage.removeItem(STORAGE_SESSION);
+  }
+
+  function getCurrentUser() {
+    const session = getSession();
+    if (!session?.userId) return null;
+    return readUsers().find(user => user.id === session.userId) || null;
+  }
+
+  function getProfile(userId) {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_PROFILE_PREFIX + userId) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveProfile(userId, profile) {
+    localStorage.setItem(STORAGE_PROFILE_PREFIX + userId, JSON.stringify(profile));
+  }
+
+  function showScreen(name, options = {}) {
+    if (!screenNames.includes(name)) name = "home";
+
+    // The private app is never opened without a valid demo session.
+    if (name === "app" && !getCurrentUser()) name = "login";
+
+    $$(".screen").forEach(screen => {
+      screen.classList.toggle("is-active", screen.dataset.screen === name);
+    });
+
+    if (name === "app") {
+      showAppPage(options.page || "dashboard");
+      refreshUserInterface();
+    }
+
+    if (name === "setup") {
+      const user = getCurrentUser();
+      if (!user) {
+        name = "login";
+        $$(".screen").forEach(screen => {
+          screen.classList.toggle("is-active", screen.dataset.screen === name);
+        });
+      }
+    }
+
+    if (options.updateHash !== false) {
+      history.replaceState(null, "", `#${name}`);
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function showAppPage(pageName) {
+    const target = $(`[data-app-page="${pageName}"]`);
+    if (!target) return;
+
+    $$("[data-app-page]").forEach(page => {
+      page.classList.toggle("is-active", page === target);
+    });
+
+    $$("[data-page]").forEach(button => {
+      if (button.classList.contains("side-link")) {
+        button.classList.toggle("is-current", button.dataset.page === pageName);
+        if (button.dataset.page === pageName) {
+          button.setAttribute("aria-current", "page");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      }
+    });
+
+    const title = $("#page-title");
+    if (title) title.textContent = pageTitles[pageName] || "SkillNet";
+
+    history.replaceState(null, "", `#${pageName}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function refreshUserInterface() {
+    const user = getCurrentUser();
+    if (!user) return;
+
+    const profile = getProfile(user.id);
+    const displayName = profile.fullName || user.name || user.username || "Member";
+    const firstName = displayName.trim().split(/\s+/)[0];
+    const initial = displayName.trim().charAt(0).toUpperCase() || "S";
+
+    const welcome = $("#welcome-name");
+    const sidebarName = $("#sidebar-user-name");
+    const profileName = $("#profile-display-name");
+    const sidebarAvatar = $(".sidebar-profile .profile-avatar");
+    const topbarAvatar = $(".topbar-avatar");
+    const profileAvatar = $(".profile-avatar-large");
+
+    if (welcome) welcome.textContent = firstName;
+    if (sidebarName) sidebarName.textContent = displayName;
+    if (profileName) profileName.textContent = displayName;
+    const photo = profile.avatar || "";
+    [sidebarAvatar, topbarAvatar, profileAvatar].forEach(el => {
+      if (!el) return;
+      el.textContent = "";
+      el.style.backgroundImage = photo ? `url("${photo}")` : "";
+      el.style.backgroundSize = photo ? "cover" : "";
+      el.style.backgroundPosition = photo ? "center" : "";
+      el.style.backgroundRepeat = photo ? "no-repeat" : "";
+      if (!photo) el.textContent = initial;
+      el.setAttribute("aria-label", photo ? `${displayName} profile photo` : `${displayName} avatar`);
+    });
+
+    const profileParagraph = profileName?.parentElement?.querySelector("p");
+    if (profileParagraph) {
+      profileParagraph.textContent = [
+        "SkillNet member",
+        profile.location || "Location not added"
+      ].join(" · ");
+    }
+  }
+
+  async function hashPassword(password) {
+    // This hash is only a small improvement for a local demo.
+    // It is NOT a replacement for server-side password hashing.
+    if (window.crypto?.subtle && window.TextEncoder) {
+      const bytes = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return [...new Uint8Array(digest)]
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+    }
+    return `demo-${password}`;
+  }
+
+  function notify(message) {
+    window.alert(message);
+  }
+
+  // Navigation buttons: home, login, register, setup, forgot, app.
+  document.addEventListener("click", event => {
+    const goButton = event.target.closest("[data-go]");
+    if (goButton) {
+      event.preventDefault();
+      const destination = goButton.dataset.go;
+
+      if (destination === "app" && !getCurrentUser()) {
+        showScreen("login");
+        return;
+      }
+
+      if (destination === "home" && goButton.classList.contains("signout-link")) {
+        clearSession();
+        showScreen("home");
+        notify("Kamu sudah logout dari SkillNet.");
+        return;
+      }
+
+      showScreen(destination);
+      return;
+    }
+
+    const pageButton = event.target.closest("[data-page]");
+    if (pageButton) {
+      event.preventDefault();
+      if (!getCurrentUser()) {
+        showScreen("login");
+        notify("Silakan login terlebih dahulu untuk mengakses fitur SkillNet.");
+        return;
+      }
+      showScreen("app", { page: pageButton.dataset.page });
+    }
+  });
+
+  // Registration: create a local demo account, then move to profile setup.
+  const registerForm = $("#register-form");
+  registerForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!registerForm.reportValidity()) return;
+
+    const name = $("#register-name").value.trim();
+    const username = $("#register-username").value.trim();
+    const email = $("#register-email").value.trim().toLowerCase();
+    const password = $("#register-password").value;
+    const confirmPassword = $("#register-confirm").value;
+
+    if (password.length < 8) {
+      notify("Password minimal 8 karakter.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      notify("Konfirmasi password belum sama.");
+      $("#register-confirm").focus();
+      return;
+    }
+
+    const users = readUsers();
+    const duplicate = users.some(user =>
+      String(user.email || "").toLowerCase() === email ||
+      String(user.username || "").toLowerCase() === username.toLowerCase()
+    );
+
+    if (duplicate) {
+      notify("Email atau username sudah terdaftar. Silakan login atau gunakan data lain.");
+      return;
+    }
+
+    const submitButton = $('button[type="submit"]', registerForm);
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Creating account...";
+
+    try {
+      const user = {
+        id: (window.crypto?.randomUUID?.() || `user-${Date.now()}-${Math.random().toString(16).slice(2)}`),
+        name,
+        username,
+        email,
+        passwordHash: await hashPassword(password),
+        createdAt: new Date().toISOString()
+      };
+
+      users.push(user);
+      saveUsers(users);
+      setSession(user.id);
+      showScreen("setup");
+      notify("Akun demo berhasil dibuat. Sekarang lengkapi profil SkillNet kamu.");
+    } catch (error) {
+      console.error("Registration error:", error);
+      notify("Akun belum berhasil dibuat. Coba lagi.");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  });
+
+  // Login: match email or username and verify the password hash.
+  const loginForm = $("#login-form");
+  loginForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!loginForm.reportValidity()) return;
+
+    const identity = $("#login-identity").value.trim().toLowerCase();
+    const password = $("#login-password").value;
+    const user = readUsers().find(item =>
+      String(item.email || "").toLowerCase() === identity ||
+      String(item.username || "").toLowerCase() === identity
+    );
+
+    if (!user) {
+      notify("Email/username atau password tidak cocok. Periksa kembali atau buat akun baru.");
+      return;
+    }
+
+    const currentHash = await hashPassword(password);
+    const legacyHash = `demo-${password}`;
+
+    // Support accounts created before switching browser context (e.g. file:// to localhost),
+    // where Web Crypto may have been unavailable and the demo fallback was stored.
+    const oldPlainPassword = user.password === password;
+    if (user.passwordHash !== currentHash && user.passwordHash !== legacyHash && !oldPlainPassword) {
+      notify("Email/username atau password tidak cocok. Periksa kembali.");
+      return;
+    }
+
+    // Upgrade a legacy demo hash to the current hash after a successful login.
+    if ((user.passwordHash === legacyHash || oldPlainPassword) && currentHash !== legacyHash) {
+      const users = readUsers();
+      const index = users.findIndex(item => item.id === user.id);
+      if (index !== -1) {
+        users[index].passwordHash = currentHash;
+        delete users[index].password;
+        saveUsers(users);
+      }
+    }
+
+    setSession(user.id);
+    refreshUserInterface();
+    showScreen("app", { page: "dashboard" });
+    loginForm.reset();
+  });
+
+  // Save the profile details collected after first registration.
+  const setupForm = $("#profile-setup-form");
+  setupForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!setupForm.reportValidity()) return;
+
+    const user = getCurrentUser();
+    if (!user) {
+      showScreen("login");
+      return;
+    }
+
+    const formData = new FormData(setupForm);
+    const profile = Object.fromEntries(formData.entries());
+    profile.fullName = user.name;
+    saveProfile(user.id, profile);
+    refreshUserInterface();
+    showScreen("app", { page: "dashboard" });
+    notify("Profil berhasil disimpan. Selamat datang di SkillNet!");
+  });
+
+  // Forgot password is a UI demo only; there is no email service connected.
+  const forgotForm = $("#forgot-form");
+  forgotForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!forgotForm.reportValidity()) return;
+    notify("Fitur reset password belum terhubung ke layanan email. Untuk demo ini, gunakan akun yang sudah dibuat dan password yang sama.");
+    showScreen("login");
+  });
+
+  // Keep internal public-page navigation working without opening a new screen.
+  $$('.main-nav a, .hero-actions a, a[href="#explore"], a[href="#about"], a[href="#how-it-works"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const id = link.getAttribute("href");
+      const section = id ? $(id) : null;
+      if (section && $("#screen-home")?.classList.contains("is-active")) {
+        event.preventDefault();
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  // Restore the landing screen on refresh; a signed-in user may enter the app.
+  // Private pages still require a valid session.
+  const initialUser = getCurrentUser();
+  const initialHash = window.location.hash.replace("#", "");
+  if (initialUser && initialHash === "app") {
+    showScreen("app", { page: "dashboard", updateHash: false });
+  } else if (initialHash === "login" || initialHash === "register" || initialHash === "forgot") {
+    showScreen(initialHash, { updateHash: false });
+  } else {
+    showScreen("home", { updateHash: false });
+  }
+
+  // Ensure all app-only pages are inaccessible before authentication.
+  if (!getCurrentUser()) {
+    const appScreen = $("#screen-app");
+    if (appScreen) appScreen.classList.remove("is-active");
+  }
+})();
 
 /* =========================================================
-   SKILLNET VISUAL REDESIGN — v1.4
-   Direction: modern, confident, navy + electric blue
+   SKILLNET — INTERACTIVE DEMO FEATURES v1.2
+   Local-only data: portfolio, skills, profile, sessions,
+   partner discovery and interface language.
    ========================================================= */
-:root {
-  --blue: #3478f6;
-  --blue-dark: #245bd0;
-  --blue-soft: #edf3ff;
-  --navy: #14233f;
-  --ink: #26344d;
-  --muted: #7d899d;
-  --line: #e8edf5;
-  --surface: #ffffff;
-  --page: #f5f7fc;
-  --green: #22a477;
-  --shadow: 0 14px 38px rgba(22, 42, 78, .07);
-  --radius: 18px;
-}
-body { background: var(--page); color: var(--ink); }
-button, input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
-.btn { border-radius: 12px; font-weight: 700; }
-.btn-primary { background: linear-gradient(135deg,#397ff8,#2864e8); box-shadow: 0 8px 18px rgba(52,120,246,.2); }
-.btn-primary:hover { background: linear-gradient(135deg,#286de9,#1e54ca); box-shadow: 0 11px 24px rgba(52,120,246,.25); }
-.btn-outline { border-color: #dce4f1; }
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const currentUser = () => {
+    try {
+      const session = JSON.parse(sessionStorage.getItem("skillnet_demo_session") || "null");
+      const users = JSON.parse(localStorage.getItem("skillnet_demo_users") || "[]");
+      return users.find(u => u.id === session?.userId) || null;
+    } catch { return null; }
+  };
+  const key = type => `skillnet_${type}_${currentUser()?.id || "guest"}`;
+  const read = type => { try { return JSON.parse(localStorage.getItem(key(type)) || "[]"); } catch { return []; } };
+  const write = (type, data) => localStorage.setItem(key(type), JSON.stringify(data));
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const alertMsg = message => window.alert(message);
 
-/* App shell */
-.app-screen { grid-template-columns: 258px minmax(0,1fr); background: #f5f7fc; }
-.app-sidebar {
-  z-index: 4; padding: 27px 17px 20px; border-right: 0;
-  background: linear-gradient(180deg,#142541 0%,#101e36 100%); color: #fff;
-  box-shadow: 8px 0 28px rgba(17,32,57,.06);
-}
-.sidebar-brand { display: inline-block; padding: 0 13px 27px; color: #fff; font-size: 1.8rem; }
-.sidebar-brand span { color: #69a0ff; }
-.sidebar-profile { margin: 0 3px 25px; padding: 13px 11px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.065); }
-.sidebar-profile strong { color: #fff; font-size: .8rem; }
-.sidebar-profile small { color: #a9b8ce; }
-.profile-avatar { background: #dce9ff; color: #245bd0; }
-.status-dot { box-shadow: 0 0 0 4px rgba(34,164,119,.13); }
-.nav-label { margin: 16px 12px 7px; color: #7184a3; font-size: .61rem; letter-spacing: 1.6px; }
-.side-link { min-height: 41px; padding: 10px 12px; border-radius: 11px; color: #b9c6da; font-size: .81rem; }
-.side-link > span { color: #8295b3; }
-.side-link:hover { background: rgba(255,255,255,.08); color: #fff; }
-.side-link.is-current, .side-link.is-current:hover { background: linear-gradient(100deg,#397cf0,#2c65dc); color: #fff; box-shadow: 0 7px 17px rgba(30,91,207,.25); }
-.side-link.is-current > span { color: #fff; }
-.signout-link, .signout-link > span { color: #ffabb3; }
-.signout-link:hover { background: rgba(255,120,140,.1); color: #ffd1d6; }
-.sidebar-help { margin: 13px 3px 0; padding: 14px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.07); }
-.sidebar-help strong { color: #fff; }
-.sidebar-help small { color: #a9b8ce; }
+  const style = document.createElement("style");
+  style.textContent = `
+    .sn-modal-backdrop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(15,35,54,.52);backdrop-filter:blur(5px)}
+    .sn-modal{width:min(560px,100%);max-height:90vh;overflow:auto;padding:26px;border:1px solid #e5edf4;border-radius:20px;background:#fff;box-shadow:0 24px 80px rgba(12,35,55,.25)}
+    .sn-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}.sn-modal-head h2{font-size:1.35rem}.sn-close{width:34px;height:34px;border:0;border-radius:10px;background:#eef5fa;color:#18344f;font-size:1.25rem}
+    .sn-form{display:grid;gap:14px}.sn-field{display:grid;gap:6px}.sn-field label{font-size:.86rem;font-weight:700;color:#263b4e}.sn-field input,.sn-field textarea,.sn-field select{width:100%;padding:11px 12px;border:1px solid #dce7ef;border-radius:10px;background:#fff;color:#263b4e}.sn-field textarea{min-height:88px;resize:vertical}.sn-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:5px}
+    .sn-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}.sn-card{padding:17px;border:1px solid #e3ebf2;border-radius:15px;background:#fff}.sn-card h3{margin-bottom:7px;font-size:1rem}.sn-card p{font-size:.88rem;line-height:1.6}.sn-card img{width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin-bottom:10px}.sn-chip{display:inline-block;margin:7px 5px 0 0;padding:4px 9px;border-radius:20px;background:#eaf5fc;color:#17649a;font-size:.75rem;font-weight:700}.sn-empty{padding:22px;text-align:center;color:#718397;border:1px dashed #d8e5ef;border-radius:14px}.sn-result-count{margin-top:14px;color:#718397;font-size:.85rem}
+    .sn-inline-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sn-danger{color:#b44949!important}
+  `;
+  document.head.appendChild(style);
 
-.app-main { padding: 0 clamp(22px,4vw,54px) 60px; }
-.app-topbar { min-height: 82px; margin-bottom: 32px; border-bottom: 1px solid #e6ebf4; }
-.topbar-kicker { color: #8997ad; font-size: .6rem; letter-spacing: 1.7px; }
-.app-topbar strong { margin-top: 2px; color: #14233f; font-size: 1.13rem; }
-.topbar-actions { gap: 12px; }
-.icon-button { width: 40px; height: 40px; border-color: #e5eaf3; border-radius: 13px; background: #fff; color: #64748b; box-shadow: 0 3px 10px rgba(25,45,80,.035); }
-.icon-button:hover { border-color: #c9d9f8; background: #f0f5ff; color: var(--blue); }
-.topbar-avatar { border: 2px solid #fff; box-shadow: 0 0 0 1px #e0e7f2; }
-.app-page.is-active { animation: page-enter .28s ease both; }
-@keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  function openModal(title, body, onSubmit) {
+    closeModal();
+    const backdrop = document.createElement("div");
+    backdrop.className = "sn-modal-backdrop";
+    backdrop.innerHTML = `<section class="sn-modal" role="dialog" aria-modal="true"><div class="sn-modal-head"><h2>${esc(title)}</h2><button class="sn-close" type="button" aria-label="Close">×</button></div>${body}</section>`;
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener("click", e => { if (e.target === backdrop || e.target.closest(".sn-close")) closeModal(); });
+    const form = $("form", backdrop);
+    form?.addEventListener("submit", async e => { e.preventDefault(); await onSubmit(new FormData(form), form); });
+    $("input,textarea,select,button", backdrop)?.focus();
+  }
+  function closeModal(){ $(".sn-modal-backdrop")?.remove(); }
+  const field = (label, name, placeholder = "", type = "text", required = false) => `<div class="sn-field"><label>${esc(label)}</label><input name="${name}" type="${type}" placeholder="${esc(placeholder)}" ${required ? "required" : ""}></div>`;
+  const area = (label, name, placeholder = "") => `<div class="sn-field"><label>${esc(label)}</label><textarea name="${name}" placeholder="${esc(placeholder)}"></textarea></div>`;
+  const actions = `<div class="sn-actions"><button type="button" class="btn btn-outline" data-sn-cancel>Cancel</button><button class="btn btn-primary" type="submit">Save</button></div>`;
+  const bindCancel = () => $("[data-sn-cancel]")?.addEventListener("click", closeModal);
 
-/* Dashboard and content cards */
-.welcome-row { margin-bottom: 27px; }
-.welcome-row h1, .page-intro h1 { color: #172744; font-size: clamp(1.9rem,3vw,2.55rem); letter-spacing: -1.5px; }
-.welcome-row h1 span { color: #3478f6; }
-.welcome-row p, .page-intro p { color: #7b879b; }
-.dashboard-banner { min-height: 232px; margin-bottom: 22px; padding: 34px 38px; border: 1px solid #dce8ff; border-radius: 22px; background: linear-gradient(112deg,#e8f0ff 0%,#dce9ff 58%,#d2e3ff 100%); box-shadow: 0 10px 28px rgba(52,120,246,.055); }
-.banner-tag { color: #3970cb; font-size: .66rem; letter-spacing: 1.8px; }
-.dashboard-banner h2 { color: #172f58; font-size: clamp(1.75rem,3vw,2.35rem); letter-spacing: -1.1px; }
-.dashboard-banner p { color: #5e7296; }
-.banner-decoration { border-color: rgba(52,120,246,.22); color: #3478f6; }
-.banner-decoration::before, .banner-decoration::after { border-color: rgba(52,120,246,.22); }
-.banner-decoration i { box-shadow: 0 5px 15px rgba(32,70,130,.1); }
-.stats-grid { gap: 15px; margin-bottom: 22px; }
-.stat-card { min-height: 145px; padding: 19px 20px; border: 1px solid #e8edf5; border-radius: 17px; background: #fff; box-shadow: 0 5px 18px rgba(20,42,78,.025); transition: transform .2s ease, box-shadow .2s ease; }
-.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-.stat-icon { width: 38px; height: 38px; border-radius: 12px; }
-.stat-card small { color: #7d899d; font-size: .73rem; }
-.stat-card strong { color: #172744; font-size: 1.9rem; }
-.stat-card em { color: #9aa5b7; }
-.dashboard-columns, .two-panel { gap: 19px; }
-.panel { padding: 25px; border: 1px solid #e8edf5; border-radius: 18px; background: #fff; box-shadow: 0 5px 18px rgba(20,42,78,.025); }
-.panel-heading { margin-bottom: 5px; }
-.panel-heading h2 { color: #1a2b49; font-size: 1.04rem; }
-.panel-heading p { color: #8a96a9; }
-.empty-icon { border-radius: 15px; background: #edf3ff; color: #3478f6; }
-.empty-state strong { color: #1a2b49; }
-.progress-ring { border-color: #e8efff; border-right-color: #3478f6; color: #1a2b49; }
-.page-intro { margin-bottom: 28px; }
-.page-intro .eyebrow { color: #3478f6; letter-spacing: 1.8px; }
-.page-intro h1 { margin-bottom: 9px; }
-.tab-row { border-bottom-color: #e7edf5; }
-.tab-button { color: #8491a5; }
-.tab-button.is-selected { border-bottom-color: #3478f6; color: #245bd0; }
-.count-pill { background: #edf3ff; color: #2864df; }
+  // Profile editing
+  function renderProfile() {
+    const user = currentUser(); if (!user) return;
+    let profile = {};
+    try { profile = JSON.parse(localStorage.getItem(`skillnet_demo_profile_${user.id}`) || "{}"); } catch {}
+    const display = profile.fullName || user.name || user.username;
+    const target = $("#page-profile .profile-panel");
+    if (target) {
+      const p = target.querySelector("p"); if (p) p.textContent = [profile.location || "Location not added", profile.languages || ""].filter(Boolean).join(" · ");
+      const h = target.querySelector("h2"); if (h) h.textContent = display;
+      const bio = target.querySelector(".sn-profile-bio");
+      if (bio) bio.textContent = profile.bio || "Add a short introduction to your profile.";
+      else if (p) p.insertAdjacentHTML("afterend", `<p class="sn-profile-bio">${esc(profile.bio || "Add a short introduction to your profile.")}</p>`);
+    }
+  }
+  function editProfile() {
+    const user = currentUser(); if (!user) return;
+    let p = {}; try { p = JSON.parse(localStorage.getItem(`skillnet_demo_profile_${user.id}`) || "{}"); } catch {}
+    const body = `<form class="sn-form">
+      <div class="sn-field"><label>Profile photo (optional)</label><input name="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG, or WebP. Maximum 1 MB. Leave empty to keep your current photo.</small><div class="sn-photo-preview" style="display:flex;align-items:center;gap:12px;margin-top:8px"><div class="sn-photo-circle" style="width:64px;height:64px;border-radius:50%;background:#dff0fa center/cover no-repeat;display:grid;place-items:center;font-weight:800;color:#245b91">${esc((p.fullName || user.name || user.username || "S").charAt(0).toUpperCase())}</div><span class="sn-photo-hint">Current profile photo</span></div><button type="button" class="text-button" data-remove-avatar>Remove photo</button></div>
+      ${field("Full name","fullName","Your name", "text", true)}${field("Location","location","City, country")}${field("Languages","languages","Indonesian, English")}${area("About me","bio","Tell others about yourself")}${actions}</form>`;
+    openModal("Edit my profile", body, async fd => {
+      const file = fd.get("avatarFile");
+      let avatar = p.avatar || "";
+      if (file && file.size) {
+        if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { alertMsg("Gunakan foto JPG, PNG, atau WebP."); return; }
+        if (file.size > 1024 * 1024) { alertMsg("Ukuran foto maksimal 1 MB untuk demo ini."); return; }
+        avatar = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+      }
+      const updated = {...p, avatar, fullName: fd.get("fullName").trim(), location: fd.get("location").trim(), languages: fd.get("languages").trim(), bio: fd.get("bio").trim()};
+      localStorage.setItem(`skillnet_demo_profile_${user.id}`, JSON.stringify(updated));
+      const users = JSON.parse(localStorage.getItem("skillnet_demo_users") || "[]");
+      const idx = users.findIndex(x => x.id === user.id); if (idx >= 0) { users[idx].name = updated.fullName || users[idx].name; localStorage.setItem("skillnet_demo_users", JSON.stringify(users)); }
+      $("#sidebar-user-name") && ($("#sidebar-user-name").textContent = updated.fullName || user.name);
+      $("#welcome-name") && ($("#welcome-name").textContent = (updated.fullName || user.name).trim().split(/\s+/)[0]);
+      // Update avatar elements locally; refreshUserInterface lives in the auth module scope.
+      const initial = (updated.fullName || user.name || "S").trim().charAt(0).toUpperCase();
+      [$(".sidebar-profile .profile-avatar"), $(".topbar-avatar"), $(".profile-avatar-large")].forEach(el => {
+        if (!el) return;
+        el.textContent = updated.avatar ? "" : initial;
+        el.style.backgroundImage = updated.avatar ? `url("${updated.avatar}")` : "";
+        el.style.backgroundSize = updated.avatar ? "cover" : "";
+        el.style.backgroundPosition = updated.avatar ? "center" : "";
+      });
+      renderProfile(); closeModal(); alertMsg("Profil berhasil diperbarui.");
+    });
+    const f = $(".sn-modal form");
+    ["fullName","location","languages","bio"].forEach(n => { const el = $(`[name="${n}"]`, f); if (el) el.value = n === "fullName" ? (p.fullName || user.name || "") : (p[n] || ""); });
+    const preview = $(".sn-photo-circle", f);
+    if (preview && p.avatar) { preview.style.backgroundImage = `url("${p.avatar}")`; preview.textContent = ""; }
+    const fileInput = $('[name="avatarFile"]', f);
+    fileInput?.addEventListener("change", () => {
+      const file = fileInput.files?.[0]; if (!file || !preview) return;
+      if (!file.type.startsWith("image/")) return;
+      const reader = new FileReader(); reader.onload = () => { preview.style.backgroundImage = `url("${reader.result}")`; preview.textContent = ""; }; reader.readAsDataURL(file);
+    });
+    $("[data-remove-avatar]", f)?.addEventListener("click", () => { p.avatar = ""; if (preview) { preview.style.backgroundImage = ""; preview.textContent = (p.fullName || user.name || "S").charAt(0).toUpperCase(); } if (fileInput) fileInput.value = ""; });
+    bindCancel();
+  }
 
-/* Forms and controls */
-input, select, textarea { border: 1px solid #dfe6f0; border-radius: 11px; background: #fff; color: #26344d; }
-input::placeholder, textarea::placeholder { color: #a3adbd; }
-input:focus, select:focus, textarea:focus { border-color: #78a3fa; outline: 0; box-shadow: 0 0 0 4px rgba(52,120,246,.1); }
-.search-controls input, .search-controls select { min-height: 46px; padding-inline: 14px; }
-.settings-row { border-bottom-color: #edf0f6; }
-.settings-row strong { color: #1a2b49; }
-.settings-row select { border-color: #dfe6f0; }
+  // Skills
+  function renderSkills() {
+    const panels = $$("#page-my-skills .two-panel > .panel");
+    ["teach","learn"].forEach((type, i) => {
+      const panel = panels[i]; if (!panel) return;
+      const items = read("skills").filter(x => x.type === type);
+      const old = panel.querySelector(".sn-skill-list"); old?.remove();
+      const empty = panel.querySelector(".empty-state"); if (empty) empty.style.display = items.length ? "none" : "block";
+      const list = document.createElement("div"); list.className = "sn-skill-list sn-list";
+      list.innerHTML = items.map(item => `<article class="sn-card"><h3>${esc(item.name)}</h3><p>${esc(item.level || "Level not set")}</p><div class="sn-inline-actions"><button class="text-button" type="button" data-edit-skill="${esc(item.id)}">Edit</button><button class="text-button sn-danger" type="button" data-remove-skill="${esc(item.id)}">Remove</button></div></article>`).join("");
+      panel.appendChild(list);
+    });
+  }
+  function addSkill(type, existing = null) {
+    const body = `<form class="sn-form">${field("Skill name","name","e.g. Graphic design", "text", true)}<div class="sn-field"><label>Experience level</label><select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>${actions}</form>`;
+    openModal(existing ? "Edit skill" : (type === "teach" ? "Add a skill you can teach" : "Add a skill you want to learn"), body, fd => {
+      const name = fd.get("name").trim(); if (!name) return;
+      const list = read("skills");
+      if (existing) { const item = list.find(x => x.id === existing.id); if (item) { item.name = name; item.level = fd.get("level"); } }
+      else list.push({id: crypto.randomUUID?.() || String(Date.now()), name, level: fd.get("level"), type});
+      write("skills", list); renderSkills(); closeModal();
+    });
+    const form = $(".sn-modal form"); if (existing && form) { form.elements.name.value = existing.name; form.elements.level.value = existing.level || "Beginner"; }
+    bindCancel();
+  }
 
-/* Mobile app navigation */
-@media (max-width: 1000px) {
-  .app-screen { grid-template-columns: 230px minmax(0,1fr); }
-  .app-sidebar { padding-inline: 13px; }
-  .app-main { padding-inline: 25px; }
-}
-@media (max-width: 720px) {
-  .app-screen.is-active { display: block; }
-  .app-sidebar { position: sticky; top: 0; height: auto; padding: 12px 4% 10px; border: 0; border-radius: 0 0 16px 16px; box-shadow: 0 8px 20px rgba(12,29,55,.13); }
-  .sidebar-brand { padding: 0 3px 9px; font-size: 1.55rem; }
-  .sidebar-nav { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 5px; scrollbar-width: thin; }
-  .side-link { flex: 0 0 auto; min-height: 36px; width: auto; padding: 8px 11px; border: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.045); color: #c2cde0; font-size: .73rem; }
-  .side-link > span { width: auto; }
-  .side-link.is-current { border-color: transparent; }
-  .app-main { padding: 0 5% 38px; }
-  .app-topbar { min-height: 67px; margin-bottom: 24px; }
-  .dashboard-banner { min-height: 210px; padding: 25px; border-radius: 18px; }
-  .panel { padding: 20px; }
-  .stats-grid { gap: 10px; }
-  .stat-card { min-height: 130px; padding: 15px; }
-}
-@media (max-width: 440px) {
-  .app-topbar strong { font-size: 1rem; }
-  .topbar-kicker { font-size: .55rem; }
-  .dashboard-banner { min-height: 195px; padding: 21px; }
-  .dashboard-banner h2 { max-width: 235px; font-size: 1.55rem; }
-  .dashboard-banner p { max-width: 230px; font-size: .78rem; }
-  .stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .stat-card strong { font-size: 1.55rem; }
-  .stat-card small { font-size: .67rem; }
-  .panel { padding: 17px; }
-}
+  // Portfolio, image is optional and stored locally as a small data URL.
+  function renderPortfolio() {
+    const panel = $("#page-portfolio .panel"); if (!panel) return;
+    const items = read("portfolio");
+    panel.querySelector(".sn-portfolio-list")?.remove();
+    const empty = panel.querySelector(".empty-state"); if (empty) empty.style.display = items.length ? "none" : "block";
+    const list = document.createElement("div"); list.className = "sn-portfolio-list sn-list";
+    list.innerHTML = items.map(item => `<article class="sn-card">${item.image ? `<img src="${item.image}" alt="${esc(item.title)}">` : ""}<h3>${esc(item.title)}</h3><p>${esc(item.description || "No description added.")}</p>${item.link ? `<p><a href="${esc(item.link)}" target="_blank" rel="noopener">Open project ↗</a></p>` : ""}<div class="sn-inline-actions"><button class="text-button" type="button" data-edit-project="${esc(item.id)}">Edit</button><button class="text-button sn-danger" type="button" data-remove-project="${esc(item.id)}">Remove project</button></div></article>`).join("");
+    panel.appendChild(list);
+  }
+  function addProject(existing = null) {
+    const body = `<form class="sn-form">${field("Project title","title","e.g. SkillNet website", "text", true)}${area("Description","description","What is this project about?")}${field("Project link (optional)","link","https://...") }<div class="sn-field"><label>Project photo (optional)</label><input name="image" type="file" accept="image/*"><small>Optional. Use an image under 1.5 MB for this local demo.</small></div>${actions}</form>`;
+    openModal(existing ? "Edit portfolio project" : "Add portfolio project", body, async (fd, form) => {
+      const title = fd.get("title").trim(); if (!title) return;
+      const file = fd.get("image"); let image = "";
+      if (file && file.size) {
+        if (!file.type.startsWith("image/")) { alertMsg("Pilih file gambar."); return; }
+        if (file.size > 1.5 * 1024 * 1024) { alertMsg("Ukuran foto maksimal 1,5 MB untuk demo ini."); return; }
+        image = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); });
+      }
+      let safeLink = fd.get("link").trim();
+      if (safeLink) {
+        try { const parsed = new URL(safeLink); if (!["http:","https:"].includes(parsed.protocol)) throw new Error("protocol"); safeLink = parsed.href; }
+        catch { alertMsg("Tautan harus menggunakan alamat https:// atau http:// yang valid."); return; }
+      }
+      const items = read("portfolio");
+      if (existing) { const item = items.find(x => x.id === existing.id); if (item) Object.assign(item, {title, description:fd.get("description").trim(), link:safeLink, image:image || item.image || ""}); }
+      else items.unshift({id: crypto.randomUUID?.() || String(Date.now()), title, description: fd.get("description").trim(), link:safeLink, image});
+      try { write("portfolio", items); renderPortfolio(); closeModal(); } catch { alertMsg("Penyimpanan penuh. Coba foto yang lebih kecil."); }
+    });
+    const form = $(".sn-modal form"); if (existing && form) { form.elements.title.value=existing.title; form.elements.description.value=existing.description||""; form.elements.link.value=existing.link||""; }
+    bindCancel();
+  }
 
-/* SkillNet v5 — final interaction and responsive polish */
-.sn-list { margin-top: 16px; }
-.sn-card { border-color: #e6ecf5; box-shadow: 0 4px 14px rgba(25,45,80,.035); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-.sn-card:hover { transform: translateY(-2px); border-color: #cbdaf6; box-shadow: 0 10px 24px rgba(25,65,130,.08); }
-.sn-card h3 { color: #172744; }
-.sn-card p { color: #687891; }
-.sn-inline-actions { align-items: center; }
-.sn-inline-actions .btn { min-height: 35px; }
-.sn-danger { color: #c34f5c !important; }
-.sn-progress-track { height: 10px; overflow: hidden; margin: 12px 0; border-radius: 99px; background: #edf2fa; }
-.sn-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#3478f6,#62a5ff); transition: width .35s ease; }
-.sn-chat-log { display: flex; flex-direction: column; gap: 10px; max-height: 310px; overflow: auto; padding: 12px; border: 1px solid #e8edf5; border-radius: 14px; background: #f7f9fd; }
-.sn-chat-bubble { align-self: flex-start; max-width: 82%; padding: 10px 13px; border-radius: 13px 13px 13px 4px; background: #fff; box-shadow: 0 2px 8px rgba(20,42,78,.05); }
-.sn-chat-bubble.mine { align-self: flex-end; border-radius: 13px 13px 4px 13px; background: #e8f0ff; }
-.sn-chat-bubble p { margin: 0 0 4px; color: #26344d; overflow-wrap: anywhere; }
-.sn-chat-bubble small { color: #8a96a9; font-size: .68rem; }
-.sn-notification-list .sn-card small { color: #8a96a9; }
-.sn-photo-preview { flex-wrap: wrap; }
-.sn-modal input[type="file"] { max-width: 100%; }
-button:disabled { cursor: not-allowed; opacity: .65; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
+  // Sessions
+  function renderSessions() {
+    const panel = $("#page-sessions .panel"); if (!panel) return;
+    const items = read("sessions");
+    panel.querySelector(".sn-session-list")?.remove();
+    const empty = panel.querySelector(".empty-state"); if (empty) empty.style.display = items.length ? "none" : "block";
+    const list = document.createElement("div"); list.className = "sn-session-list sn-list";
+    list.innerHTML = items.map(item => `<article class="sn-card"><h3>${esc(item.title)}</h3><p>${esc(item.date)} · ${esc(item.time)}</p><p>${esc(item.method)}${item.partner ? ` · ${esc(item.partner)}` : ""}</p><p>${esc(item.notes || "No notes")}</p><div class="sn-inline-actions"><button class="text-button" type="button" data-edit-session="${esc(item.id)}">Edit</button><button class="text-button sn-danger" type="button" data-remove-session="${esc(item.id)}">Cancel session</button></div></article>`).join("");
+    panel.appendChild(list);
+  }
+  function createSession(existing = null) {
+    const today = new Date().toISOString().slice(0,10);
+    const body = `<form class="sn-form">${field("Session title","title","e.g. Beginner English exchange", "text", true)}${field("Date","date","","date",true)}${field("Time","time","","time",true)}${field("Partner name (optional)","partner","Partner name") }<div class="sn-field"><label>Meeting method</label><select name="method"><option>Online</option><option>Offline</option></select></div>${area("Notes (optional)","notes","Topic or meeting details")}${actions}</form>`;
+    openModal(existing ? "Edit learning session" : "Create learning session", body, fd => {
+      if (fd.get("date") < today) { alertMsg("Pilih tanggal hari ini atau setelahnya."); return; }
+      const items = read("sessions");
+      const data = {title:fd.get("title").trim(), date:fd.get("date"), time:fd.get("time"), partner:fd.get("partner").trim(), method:fd.get("method"), notes:fd.get("notes").trim()};
+      if (existing) { const item=items.find(x=>x.id===existing.id); if(item) Object.assign(item,data); }
+      else items.push({id: crypto.randomUUID?.() || String(Date.now()), ...data});
+      write("sessions", items); renderSessions(); closeModal();
+    });
+    const dateInput = $('[name="date"]'); if (dateInput) dateInput.min = today;
+    const form = $(".sn-modal form"); if (existing && form) Object.entries(existing).forEach(([k,v])=>{ if(form.elements[k]) form.elements[k].value=v; });
+    bindCancel();
+  }
+
+  function renderRequests() {
+    const panels = $$("#page-requests .two-panel > .panel");
+    const sent = read("requests");
+    const incoming = read("incomingRequests");
+    [incoming, sent].forEach((items, i) => {
+      const panel = panels[i]; if (!panel) return;
+      panel.querySelector(".sn-request-list")?.remove();
+      const empty = panel.querySelector(".empty-state"); if (empty) empty.style.display = items.length ? "none" : "block";
+      const list = document.createElement("div"); list.className = "sn-request-list sn-list";
+      list.innerHTML = items.map(item => `<article class="sn-card"><h3>${esc(item.name)}</h3><p>Request ${esc(String(item.status || "Pending").toLowerCase())}</p><small>${new Date(item.createdAt || Date.now()).toLocaleDateString()}</small>${i === 0 && item.status === "Pending" ? `<div class="sn-inline-actions"><button class="btn btn-primary btn-small" data-request-action="accept" data-request-id="${esc(item.id)}">Accept</button><button class="btn btn-outline btn-small" data-request-action="decline" data-request-id="${esc(item.id)}">Decline</button></div>` : ""}</article>`).join("");
+      panel.appendChild(list);
+      const count = panel.querySelector(".count-pill"); if (count) count.textContent = String(items.length);
+    });
+  }
+
+  function notifyLocal(message) {
+    const list = read("notifications");
+    list.unshift({id:crypto.randomUUID?.()||String(Date.now()), message, createdAt:new Date().toISOString(), read:false});
+    write("notifications", list.slice(0,50));
+    renderNotifications();
+  }
+
+  function renderDashboard() {
+    const skills=read("skills"), sessions=read("sessions"), portfolio=read("portfolio"), requests=read("requests");
+    const stats=$$("#page-dashboard .stat-card strong");
+    [skills.filter(x=>x.type==="teach").length, requests.length, sessions.length, portfolio.length].forEach((n,i)=>{if(stats[i])stats[i].textContent=String(n).padStart(2,"0");});
+    const progress = Math.min(100, sessions.length * 10 + portfolio.length * 5 + skills.length * 3);
+    const ring=$("#page-dashboard .progress-ring"); if(ring) ring.textContent=`${progress}%`;
+    const ringCopy=$("#page-dashboard .progress-empty strong"); if(ringCopy) ringCopy.textContent=progress ? "You are building momentum." : "Your journey starts here.";
+    const ringText=$("#page-dashboard .progress-empty p"); if(ringText) ringText.textContent=progress ? "Keep adding skills, projects, and learning sessions." : "Add a skill or schedule a session to begin.";
+  }
+
+  function renderNotifications() {
+    const panel=$("#page-notifications .panel"); if(!panel)return;
+    const items=read("notifications");
+    panel.querySelector(".sn-notification-list")?.remove();
+    const empty=panel.querySelector(".empty-state"); if(empty)empty.style.display=items.length?"none":"block";
+    const list=document.createElement("div"); list.className="sn-notification-list sn-list";
+    list.innerHTML=items.map(x=>`<article class="sn-card"><p>${esc(x.message)}</p><small>${new Date(x.createdAt).toLocaleString()}</small></article>`).join("");
+    panel.appendChild(list);
+  }
+
+  function renderCommunityPages() {
+    const progressPanel=$("#page-progress .panel");
+    if(progressPanel){
+      const skills=read("skills"), sessions=read("sessions"), portfolio=read("portfolio");
+      progressPanel.querySelector(".sn-progress-content")?.remove();
+      const content=document.createElement("div"); content.className="sn-progress-content sn-list";
+      const pct=Math.min(100,skills.length*8+sessions.length*12+portfolio.length*8);
+      content.innerHTML=`<article class="sn-card"><h3>${pct}% learning activity</h3><div class="sn-progress-track"><span style="width:${pct}%"></span></div><p>Demo progress estimate based on your saved skills, sessions, and portfolio projects.</p></article><div class="sn-list"><article class="sn-card"><h3>${skills.length} skills</h3><p>Skills added to your profile</p></article><article class="sn-card"><h3>${sessions.length} sessions</h3><p>Learning sessions scheduled</p></article><article class="sn-card"><h3>${portfolio.length} projects</h3><p>Portfolio projects added</p></article></div>`;
+      progressPanel.appendChild(content);
+    }
+    const achievementsPanel=$("#page-achievements .panel");
+    if(achievementsPanel){
+      const count=read("skills").length+read("sessions").length+read("portfolio").length;
+      achievementsPanel.querySelector(".sn-achievement-list")?.remove();
+      const empty=achievementsPanel.querySelector(".empty-state"); if(empty)empty.style.display=count?"none":"block";
+      const items=[{title:"First skill added",ok:read("skills").length>0,desc:"Add a skill you can teach or want to learn."},{title:"First learning session",ok:read("sessions").length>0,desc:"Schedule your first knowledge exchange."},{title:"First portfolio project",ok:read("portfolio").length>0,desc:"Showcase something you have created."}];
+      const list=document.createElement("div");list.className="sn-achievement-list sn-list";
+      list.innerHTML=items.map(x=>`<article class="sn-card"><h3>${x.ok?"✦":"○"} ${x.title}</h3><p>${x.desc}</p><span class="sn-chip">${x.ok?"Unlocked":"In progress"}</span></article>`).join("");
+      achievementsPanel.appendChild(list);
+    }
+  }
+
+  function openChat(name) {
+    const all=read("chats"), conversation=all.find(x=>x.name===name)||{name,messages:[]};
+    const body=`<div class="sn-chat-log">${conversation.messages.map(m=>`<div class="sn-chat-bubble ${m.mine?"mine":""}"><p>${esc(m.text)}</p><small>${new Date(m.at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small></div>`).join("") || '<p class="sn-empty">Start the conversation with a friendly introduction.</p>'}</div><form class="sn-form sn-chat-form"><div class="sn-field"><label>Message to ${esc(name)}</label><input name="message" placeholder="Write a message..." required maxlength="500"></div><div class="sn-actions"><button type="button" class="btn btn-outline" data-sn-cancel>Close</button><button class="btn btn-primary" type="submit">Send message</button></div></form>`;
+    openModal(`Chat · ${name}`,body,fd=>{const text=fd.get("message").trim();if(!text)return;const chats=read("chats");let c=chats.find(x=>x.name===name);if(!c){c={name,messages:[]};chats.push(c);}c.messages.push({text,mine:true,at:new Date().toISOString()});write("chats",chats);notifyLocal(`Message sent to ${name} in the local demo.`);closeModal();openChat(name);});
+    bindCancel();
+  }
+
+  function renderMessages() {
+    const panel=$("#page-messages .panel"); if(!panel)return;
+    const names=[...new Set([...read("requests").map(x=>x.name),...read("chats").map(x=>x.name)])];
+    panel.querySelector(".sn-message-list")?.remove();
+    const empty=panel.querySelector(".empty-state");if(empty)empty.style.display=names.length?"none":"block";
+    const list=document.createElement("div");list.className="sn-message-list sn-list";
+    list.innerHTML=names.map(name=>`<article class="sn-card"><h3>${esc(name)}</h3><p>Local demo conversation</p><button class="btn btn-outline btn-small" type="button" data-open-chat="${esc(name)}">Open chat</button></article>`).join("");
+    panel.appendChild(list);
+  }
+
+  // Partner discovery uses clearly labelled sample profiles until a real backend exists.
+  const demoPartners = [
+    {name:"Alya Putri", location:"Indonesia", teaches:["Graphic Design","Canva","Illustration"], learns:["English","Photography"], level:"Intermediate", method:"Online"},
+    {name:"Daniel Lee", location:"Singapore", teaches:["English","Web Development","HTML"], learns:["UI Design","Indonesian"], level:"Advanced", method:"Online"},
+    {name:"Mika Tanaka", location:"Japan", teaches:["Photography","Video Editing"], learns:["Graphic Design","English"], level:"Beginner", method:"Online and offline"},
+    {name:"Rafi Pratama", location:"Indonesia", teaches:["JavaScript","Web Development"], learns:["Photography","Public Speaking"], level:"Intermediate", method:"Offline"}
+  ];
+  function renderPartners(query = "", level = "All levels") {
+    const panel = $("#page-find-partners .panel"); if (!panel) return;
+    const search = query.toLowerCase();
+    const matches = demoPartners.filter(p => (level === "All levels" || p.level === level) && (!search || [p.name,p.location,...p.teaches,...p.learns].join(" ").toLowerCase().includes(search)));
+    const wanted=read("skills").filter(x=>x.type==="learn").map(x=>x.name.toLowerCase());
+    matches.sort((a,b)=>{
+      const score=p=>p.teaches.filter(x=>wanted.some(w=>x.toLowerCase().includes(w)||w.includes(x.toLowerCase()))).length;
+      return score(b)-score(a);
+    });
+    panel.querySelector(".sn-partner-results")?.remove();
+    const results = document.createElement("div"); results.className = "sn-partner-results";
+    results.innerHTML = `<p class="sn-result-count">${matches.length} sample profiles · Demo data, not real registered members</p><div class="sn-list">${matches.map((p,i) => `<article class="sn-card"><h3>${esc(p.name)}</h3><p>⌖ ${esc(p.location)} · ${esc(p.level)}</p><p><strong>Can teach</strong><br>${p.teaches.map(x=>`<span class="sn-chip">${esc(x)}</span>`).join("")}</p><p style="margin-top:9px"><strong>Wants to learn</strong><br>${p.learns.map(x=>`<span class="sn-chip">${esc(x)}</span>`).join("")}</p><p style="margin-top:8px">${esc(p.method)}</p><div class="sn-inline-actions"><button class="btn btn-outline btn-small" type="button" data-connect-partner="${i}">Send exchange request</button><button class="btn btn-primary btn-small" type="button" data-open-chat="${esc(p.name)}">Message</button></div></article>`).join("") || `<div class="sn-empty">No sample profiles match. Try another skill or level.</div>`}</div>`;
+    panel.appendChild(results);
+  }
+
+  // English / Indonesian text switch for the main app UI.
+  const translations = {
+    "Dashboard":"Dasbor","Find partners":"Cari Partner","My skills":"Keahlianku","Exchange requests":"Permintaan Pertukaran","Sessions":"Sesi","Messages":"Pesan","Progress":"Progres","Portfolio":"Portofolio","My profile":"Profil Saya","Achievements":"Pencapaian","Notifications":"Notifikasi","Settings":"Pengaturan","YOUR LEARNING SPACE":"RUANG BELAJARMU","Welcome back, ":"Selamat datang kembali, ","Find your learning partner.":"Temukan partner belajarmu.","My skills.":"Keahlianku.","Learning sessions.":"Sesi belajar.","My portfolio.":"Portofolioku.","Keep your information clear so people can get to know you.":"Lengkapi informasimu agar orang lain mengenalmu.","Show what you can teach and what you are excited to learn.":"Tampilkan keahlian yang bisa kamu ajarkan dan ingin kamu pelajari.","Plan your online or offline knowledge exchange.":"Rencanakan pertukaran pengetahuan secara online atau offline.","Collect projects and work that represent your skills.":"Kumpulkan proyek dan karya yang menunjukkan keahlianmu.","My work":"Karyaku","A space for your projects and creations.":"Tempat untuk proyek dan kreasimu.","＋ Add project":"＋ Tambah proyek","＋ Add skill":"＋ Tambah keahlian","＋ Create session":"＋ Buat sesi","Edit profile":"Edit profil","Language":"Bahasa","Choose your preferred language.":"Pilih bahasa yang kamu inginkan.","Learning preference":"Preferensi belajar","Choose how you prefer to meet.":"Pilih cara belajar yang kamu sukai.","Account":"Akun","Manage your sign-in and profile details.":"Kelola login dan detail profilmu.","Save":"Simpan","Cancel":"Batal","Search":"Cari","Smart matching":"Pencocokan cerdas","Manual search":"Pencarian manual","Skills I can teach":"Keahlian yang bisa kuajarkan","Skills I want to learn":"Keahlian yang ingin kupelajari","Upcoming sessions":"Sesi mendatang","No sessions scheduled":"Belum ada sesi terjadwal","Your work deserves to be seen.":"Karyamu layak untuk ditampilkan.","Your learning wishlist is empty":"Daftar keinginan belajarmu masih kosong","No teaching skills yet":"Belum ada keahlian untuk diajarkan"
+  };
+  function applyLanguage(lang) {
+    localStorage.setItem(key("language"), lang);
+    document.documentElement.lang = lang === "id" ? "id" : "en";
+    // Translate exact standalone text nodes to avoid changing markup or user-entered data.
+    const walker = document.createTreeWalker(document.querySelector("#screen-app") || document.body, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const original = node.nodeValue;
+      if (lang === "id") {
+        const trimmed = original.trim(); if (translations[trimmed]) node.nodeValue = original.replace(trimmed, translations[trimmed]);
+      } else {
+        const reverse = Object.fromEntries(Object.entries(translations).map(([a,b]) => [b,a]));
+        const trimmed = original.trim(); if (reverse[trimmed]) node.nodeValue = original.replace(trimmed, reverse[trimmed]);
+      }
+    });
+    const title = $("#page-title");
+    if (title) { const page = title.textContent.trim(); const reverse = Object.fromEntries(Object.entries(translations).map(([a,b]) => [b,a])); title.textContent = lang === "id" ? (translations[page] || page) : (reverse[page] || page); }
+  }
+
+  // Attach working handlers to buttons that were previously decorative.
+  document.addEventListener("click", event => {
+    const target = event.target.closest("button"); if (!target) return;
+    if (target.closest("#page-my-skills") && (target.textContent.includes("Add skill") || target.textContent.includes("Tambah keahlian"))) {
+      const panel = target.closest(".panel"); const type = $$("#page-my-skills .panel").indexOf(panel) === 0 ? "teach" : "learn"; addSkill(type); return;
+    }
+    if (target.closest("#page-portfolio") && (target.textContent.includes("Add project") || target.textContent.includes("Tambah proyek"))) { addProject(); return; }
+    if (target.closest("#page-profile") && (target.textContent.includes("Edit profile") || target.textContent.includes("Edit profil"))) { editProfile(); return; }
+    if (target.closest("#page-settings") && target.textContent.includes("Manage account")) {
+      const user=currentUser(); if(!user)return;
+      openModal("Account details", `<div class="sn-card"><h3>${esc(user.name || user.username)}</h3><p>${esc(user.email)}</p><p><small>Local demo account · Password reset and email verification require a backend service.</small></p></div><div class="sn-actions"><button type="button" class="btn btn-outline" data-sn-cancel>Close</button><button type="button" class="btn btn-primary" data-account-logout>Log out</button></div>`, ()=>{});
+      $ ("[data-account-logout]")?.addEventListener("click",()=>{sessionStorage.removeItem("skillnet_demo_session");closeModal();document.querySelector('[data-go="home"].signout-link')?.click();});
+      bindCancel(); return;
+    }
+    if (target.closest("#page-sessions") && (target.textContent.includes("Create session") || target.textContent.includes("Buat sesi"))) { createSession(); return; }
+    const editSkill = target.dataset.editSkill;
+    if (editSkill) { const item=read("skills").find(x=>x.id===editSkill); if(item) addSkill(item.type,item); return; }
+    const removeSkill = target.dataset.removeSkill;
+    if (removeSkill) { write("skills", read("skills").filter(x => x.id !== removeSkill)); renderSkills(); }
+    const editProject = target.dataset.editProject;
+    if (editProject) { const item=read("portfolio").find(x=>x.id===editProject); if(item) addProject(item); return; }
+    const editSession = target.dataset.editSession;
+    if (editSession) { const item=read("sessions").find(x=>x.id===editSession); if(item) createSession(item); return; }
+    const requestAction = target.dataset.requestAction;
+    if (requestAction) { const items=read("incomingRequests"); const item=items.find(x=>x.id===target.dataset.requestId); if(item){ item.status=requestAction === "accept" ? "Accepted" : "Declined"; write("incomingRequests",items); renderRequests(); notifyLocal(`Request ${item.status.toLowerCase()}.`); } return; }
+    const removeProject = target.dataset.removeProject;
+    if (removeProject) { write("portfolio", read("portfolio").filter(x => x.id !== removeProject)); renderPortfolio(); }
+    const removeSession = target.dataset.removeSession;
+    if (removeSession) { write("sessions", read("sessions").filter(x => x.id !== removeSession)); renderSessions(); }
+    if(target.dataset.accountLogout){sessionStorage.removeItem("skillnet_demo_session");closeModal();window.location.hash="#home";window.location.reload();return;}
+    const chatName=target.dataset.openChat;
+    if(chatName){openChat(chatName);return;}
+    const connect = target.dataset.connectPartner;
+    if (connect !== undefined) { const p = demoPartners[Number(connect)]; const requests = read("requests"); if (!requests.some(x=>x.name===p.name && x.status==="Sent")) { requests.push({id:crypto.randomUUID?.()||String(Date.now()),name:p.name,status:"Sent",createdAt:new Date().toISOString()}); write("requests", requests); notifyLocal(`Exchange request sent to ${p.name}.`); } renderRequests(); target.disabled = true; target.textContent = "Request sent"; alertMsg(`Demo request sent to ${p.name}.`); }
+    if (target.dataset.page) setTimeout(() => { renderSkills(); renderPortfolio(); renderSessions(); renderProfile(); renderRequests(); renderDashboard(); renderCommunityPages(); renderNotifications(); renderMessages(); if (target.dataset.page === "find-partners") renderPartners(); }, 0);
+  });
+
+  // Search / filter partners
+  const partnerPanel = $("#page-find-partners .panel");
+  if (partnerPanel) {
+    const searchInput = $(".search-controls input", partnerPanel);
+    const levelSelect = $(".search-controls select", partnerPanel);
+    const searchButton = $(".search-controls button", partnerPanel);
+    const runSearch = () => renderPartners(searchInput?.value || "", levelSelect?.value || "All levels");
+    searchButton?.addEventListener("click", runSearch);
+    searchInput?.addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+    levelSelect?.addEventListener("change", runSearch);
+    $$(".tab-button", partnerPanel).forEach(btn => btn.addEventListener("click", () => {
+      $$(".tab-button", partnerPanel).forEach(x => x.classList.toggle("is-selected", x === btn));
+      if (searchInput) searchInput.placeholder = btn.textContent.includes("Manual") ? "Search people or skills..." : "Search a skill, e.g. UI design";
+    }));
+  }
+
+  // Settings selectors
+  const settingsSelects = $$("#page-settings .settings-row select");
+  if (settingsSelects[0]) {
+    const savedLang = localStorage.getItem(key("language")) || "en";
+    settingsSelects[0].value = savedLang === "id" ? "Bahasa Indonesia" : "English";
+    applyLanguage(savedLang);
+    settingsSelects[0].addEventListener("change", () => applyLanguage(settingsSelects[0].value === "Bahasa Indonesia" ? "id" : "en"));
+  }
+  if (settingsSelects[1]) {
+    const activeUser=currentUser();
+    if(activeUser){ try { const pref=JSON.parse(localStorage.getItem(`skillnet_demo_profile_${activeUser.id}`)||"{}").method; if(pref) settingsSelects[1].value=pref; } catch {} }
+    settingsSelects[1].addEventListener("change", () => {
+      const user = currentUser(); if (!user) return;
+      let p = {}; try { p = JSON.parse(localStorage.getItem(`skillnet_demo_profile_${user.id}`) || "{}"); } catch {}
+      p.method = settingsSelects[1].value; localStorage.setItem(`skillnet_demo_profile_${user.id}`, JSON.stringify(p));
+      alertMsg("Learning preference saved.");
+    });
+  }
+
+  renderSkills(); renderPortfolio(); renderSessions(); renderProfile(); renderRequests(); renderDashboard(); renderCommunityPages(); renderNotifications(); renderMessages();
+  document.addEventListener("submit", event => {
+    if(event.target.matches("#login-form,#profile-setup-form")) setTimeout(()=>{renderSkills();renderPortfolio();renderSessions();renderProfile();renderRequests();renderDashboard();renderCommunityPages();renderNotifications();renderMessages();},180);
+  });
+})();
